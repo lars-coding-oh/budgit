@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Budget Tracker</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<link rel="manifest" href="manifest.json"> 
+<meta name="theme-color" content="#8d448d">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> 
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f5f5f5;
+}
+
+h1 {
+    color: #8d448d;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h3 {
+    color: #444;
+}
+
+input {
+    padding: 5px;
+    margin-right: 10px;
+}
+
+#salary {
+    width: 150px;
+}
+
+#expenseName {
+    width: 150px;
+}
+
+#expenseCost {
+    width: 100px;
+}
+
+button {
+    padding: 5px 15px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+
+#addSalaryBtn {
+    background-color: #8d448d;
+}
+
+#addExpenseBtn {
+    background-color: #d9534f;
+}
+
+#result {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#expenses {
+    padding-left: 20px;
+    list-style-type: square;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Budget Tracker</h1>
+
+<div class="card">
+  <h3>Add Salary</h3>
+  <input type="number" id="salary">
+  <button id="addSalaryBtn" onclick="addSalary()">Add Salary</button>
+</div>
+
+<div class="card">
+  <h3>Add Expense</h3>
+  <input type="text" id="expenseName" placeholder="Expense name">
+  <input type="number" id="expenseCost" placeholder="Cost">
+  <button id="addExpenseBtn" onclick="addExpense()">Add Expense</button>
+</div>
+
+<h3 id="result">Remaining Budget: ₱0</h3>
+
+<ul id="expenses"></ul>
+
+<script>
+let budget = 0;
+let totalExpense = 0;
+
+function addSalary() {
+    const salary = parseFloat(document.getElementById("salary").value);
+
+    if (!isNaN(salary)) {
+        budget += salary;
+    }
+
+    document.getElementById("salary").value = "";
+    updateBudget();
+}
+
+function addExpense() {
+    const name = document.getElementById("expenseName").value;
+    const cost = parseFloat(document.getElementById("expenseCost").value);
+
+    if (name && !isNaN(cost)) {
+        totalExpense += cost;
+
+        const li = document.createElement("li");
+        li.textContent = name + " - ₱" + cost;
+        document.getElementById("expenses").appendChild(li);
+    }
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseCost").value = "";
+
+    updateBudget();
+}
+
+function updateBudget() {
+    const remaining = budget - totalExpense;
+    document.getElementById("result").textContent =
+        "Remaining Budget: ₱" + remaining;
+}
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js'); 
+}
+</script>
+
+</body>
+</html>
