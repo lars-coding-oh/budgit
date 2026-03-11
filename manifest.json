@@ -1,6 +1,6 @@
 {
-  "name": "Class Tracker",
-  "short_name": "Classes",
+  "name": "Budget Tracker",
+  "short_name": "Budget Tracker",
   "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -19,3 +19,4 @@
     }
   ]
 }
+
